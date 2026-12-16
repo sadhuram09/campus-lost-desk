@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost Desk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Campus Lost Desk</h1>
+    <p>Describe something you lost. You'll hear it read back, can fix any part by voice, and get a
+      report to show or copy into your campus lost-and-found channel. <strong>This app does not send
+      the report anywhere.</strong></p>
+    <p class="note">Speech uses Chrome's built-in recognition, which may send your audio to Google's
+      speech service. Your draft stays in this tab's memory and is cleared when you reset or close the tab.
+      Please don't say ID, phone, or card numbers.</p>
+    <p id="support" class="alert" role="alert" hidden></p>
+
+    <div class="controls">
+      <button id="start" type="button" class="primary">Start</button>
+      <button id="speak" type="button" class="primary" disabled>Speak</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Press Start to begin.</p>
+
+    <section class="panel" aria-labelledby="heard-h">
+      <h2 id="heard-h">Latest transcript</h2>
+      <p id="heard">–</p>
+      <h2>App said</h2>
+      <p id="said">–</p>
+      <form id="typed" class="typed">
+        <label for="typed-input" class="sr-only">Type your answer</label>
+        <input id="typed-input" type="text" autocomplete="off" placeholder="Or type your answer here">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="draft-h">
+      <h2 id="draft-h">Draft</h2>
+      <p id="phase" class="note">Not started</p>
+      <dl class="draft">
+        <dt>Item</dt><dd id="f-item">–</dd>
+        <dt>Identifying detail</dt><dd id="f-detail">–</dd>
+        <dt>Last seen</dt><dd id="f-location">–</dd>
+        <dt>Approximate time</dt><dd id="f-time">–</dd>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="report-h">
+      <h2 id="report-h">Report</h2>
+      <p id="report-empty" class="note">The report appears here after you confirm the draft.</p>
+      <p id="report-stale" class="stale" hidden>The draft changed after you confirmed. Confirm again to get an updated report.</p>
+      <div id="report-box" hidden>
+        <pre id="report" class="report" tabindex="0" aria-label="Lost item report text"></pre>
+        <div class="controls">
+          <button id="copy" type="button">Copy report</button>
+          <button id="download" type="button">Download .txt</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="log-h">
+      <h2 id="log-h">Conversation</h2>
+      <ol id="log" class="log" role="log" aria-live="off"></ol>
+    </section>
+
+    <p class="note"><a href="mic-check.html">Microphone check</a></p>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

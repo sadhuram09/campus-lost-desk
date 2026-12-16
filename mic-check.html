@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mic Check · Campus Lost Desk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Microphone check</h1>
+    <p class="note">
+      Uses Chrome's built-in speech recognition (<code id="lang"></code>). Chrome may send your audio
+      to Google's speech service to transcribe it. This page keeps results only in this tab.
+    </p>
+    <p id="support" class="alert" hidden></p>
+
+    <section aria-labelledby="free-h">
+      <h2 id="free-h">1. Free test</h2>
+      <p>Click <strong>Speak</strong>, say anything, then pause. The app replies out loud with what it heard.</p>
+      <button id="free-speak" type="button" class="primary">Speak</button>
+      <dl class="readout">
+        <dt>Status</dt><dd id="free-status" aria-live="polite">Ready</dd>
+        <dt>Final transcript</dt><dd id="free-final">–</dd>
+        <dt>Spoken reply</dt><dd id="free-reply">–</dd>
+        <dt>Voice</dt><dd id="voice">–</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="score-h">
+      <h2 id="score-h">2. Scored test (target: 8 of 10)</h2>
+      <p>For each row, click <strong>Speak</strong> and read the sentence. A row passes when every
+        meaning-critical word appears in the final transcript. Rows marked PLACE should use your real
+        campus names (edit <code>public/mic-check/utterances.mjs</code>).</p>
+      <table class="score">
+        <thead><tr><th scope="col">#</th><th scope="col">Say this</th><th scope="col">Must hear</th>
+          <th scope="col">Final transcript</th><th scope="col">Result</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="total" aria-live="polite">Score: 0 / 10 attempted 0</p>
+      <button id="copy" type="button">Copy results as Markdown</button>
+      <textarea id="results-md" rows="8" readonly aria-label="Results as Markdown"></textarea>
+    </section>
+  </main>
+  <script type="module" src="mic-check/check.mjs"></script>
+</body>
+</html>
